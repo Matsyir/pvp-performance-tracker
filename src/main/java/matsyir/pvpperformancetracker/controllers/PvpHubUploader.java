@@ -167,6 +167,7 @@ public class PvpHubUploader
 	static String serializeFightUpload(FightPerformance fight, Gson gson, int publicDelaySeconds, String hiddenName)
 	{
 		JsonObject payload = gson.toJsonTree(new FightUploadPayload(fight, publicDelaySeconds)).getAsJsonObject();
+		payload.getAsJsonObject("o").remove("n");
 		if (hiddenName != null && !hiddenName.trim().isEmpty())
 		{
 			payload.getAsJsonObject("c").addProperty("n", hiddenName);
