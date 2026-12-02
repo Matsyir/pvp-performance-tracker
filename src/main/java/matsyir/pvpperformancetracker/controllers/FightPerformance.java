@@ -964,7 +964,7 @@ public class FightPerformance implements Comparable<FightPerformance>
 			return bgStyle;
 		}
 
-		boolean isCmpMaxHitKo = validCmpLog && oppDied && lastCmpLog.getMaxHit() == lastCmpLog.getActualDamageSum();;
+		boolean isCmpMaxHitKo = validCmpLog && oppDied && Objects.equals(lastCmpLog.getMaxHit(), lastCmpLog.getActualDamageSum());
 		boolean isCmpSpecKo = validCmpLog && oppDied && lastCmpLog.getAnimationData().isSpecial;
 		boolean isCmpSpecMaxHitKo = isCmpSpecKo && isCmpMaxHitKo;
 
@@ -972,7 +972,7 @@ public class FightPerformance implements Comparable<FightPerformance>
 		boolean isCmpKickKo = validCmpLog && oppDied && lastCmpLog.getAnimationData() == AnimationData.MELEE_KICK;
 		boolean isCmpStaffKo = validCmpLog && oppDied && lastCmpLog.getAnimationData().isStaffBash();
 
-		boolean isOppMaxHitKo = validOppLog && cmpDied && lastOppLog.getMaxHit() == lastOppLog.getActualDamageSum();
+		boolean isOppMaxHitKo = validOppLog && cmpDied && Objects.equals(lastOppLog.getMaxHit(), lastOppLog.getActualDamageSum());
 		boolean isOppSpecKo = validOppLog && cmpDied && lastOppLog.getAnimationData().isSpecial;
 		boolean isOppSpecMaxHitKo = isOppSpecKo && isOppMaxHitKo;
 
